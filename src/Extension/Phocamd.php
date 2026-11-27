@@ -17,6 +17,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Form\Form;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Log\Log;
+use Joomla\CMS\Uri\Uri;
 use Joomla\Component\Fields\Administrator\Helper\FieldsHelper;
 use Joomla\Component\Fields\Administrator\Plugin\FieldsPlugin;
 use Joomla\Event\SubscriberInterface;
@@ -163,10 +164,19 @@ final class Phocamd extends FieldsPlugin implements SubscriberInterface
             // slugs stay unique across the whole article.
             $usedIds = [];
 
-            $item->introtext = $this->addHeadingIds($parsedown->text($introSource), $usedIds);
-            $item->fulltext  = $fulltextSource !== ''
+            $introHtml = $this->addHeadingIds($parsedown->text($introSource), $usedIds);
+            $fullHtml  = $fulltextSource !== ''
                 ? $this->addHeadingIds($parsedown->text($fulltextSource), $usedIds)
                 : '';
+
+            // Open external links in a new tab (optional, plugin parameter)
+            if ($this->params->get('external_links_new_tab', 0)) {
+                $introHtml = $this->addExternalLinkAttributes($introHtml);
+                $fullHtml  = $this->addExternalLinkAttributes($fullHtml);
+            }
+
+            $item->introtext = $introHtml;
+            $item->fulltext  = $fullHtml;
         } catch (\Throwable $e) {
             // Fail-safe: log the error and skip — never corrupt the article
             Log::add(
@@ -231,6 +241,87 @@ final class Phocamd extends FieldsPlugin implements SubscriberInterface
             },
             $html
         );
+    }
+
+    // ─── External links ──────────────────────────────────────────────────
+
+    /**
+     * Add target="_blank" and rel="noopener noreferrer" to all external links.
+     *
+     * A link is considered external when it points to http(s):// or
+     * protocol-relative (//) URL whose host differs from the current site's
+     * host (www. prefix is ignored). Relative links, #anchors, mailto:, tel:
+     * and other non-http schemes are left untouched, as are links that
+     * already have a target attribute.
+     *
+     * @param   string  $html  HTML produced by Parsedown.
+     *
+     * @return  string
+     *
+     * @since   6.3.0
+     */
+    private function addExternalLinkAttributes(string $html): string
+    {
+        if ($html === '' || stripos($html, '<a ') === false) {
+            return $html;
+        }
+
+        $siteHost = $this->normalizeHost((string) (parse_url(Uri::root(), PHP_URL_HOST) ?? ''));
+
+        return (string) preg_replace_callback(
+            '/<a\s[^>]*>/i',
+            function (array $m) use ($siteHost): string {
+                $tag = $m[0];
+
+                // Leave links that already define target alone
+                if (preg_match('/\starget\s*=/i', $tag)) {
+                    return $tag;
+                }
+
+                if (!preg_match('/\shref\s*=\s*(?:"([^"]*)"|\'([^\']*)\')/i', $tag, $h)) {
+                    return $tag;
+                }
+
+                $href = trim(html_entity_decode($h[1] !== '' ? $h[1] : ($h[2] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+
+                // Only http(s) and protocol-relative URLs can be external
+                if (!preg_match('#^(?:https?:)?//#i', $href)) {
+                    return $tag;
+                }
+
+                $host = $this->normalizeHost((string) (parse_url($href, PHP_URL_HOST) ?? ''));
+
+                if ($host === '' || $host === $siteHost) {
+                    return $tag;
+                }
+
+                $attrs = ' target="_blank"';
+
+                // Do not overwrite an existing rel attribute
+                if (!preg_match('/\srel\s*=/i', $tag)) {
+                    $attrs .= ' rel="noopener noreferrer"';
+                }
+
+                return substr($tag, 0, -1) . $attrs . '>';
+            },
+            $html
+        );
+    }
+
+    /**
+     * Lowercase a host name and strip a leading "www.".
+     *
+     * @param   string  $host  Host name.
+     *
+     * @return  string
+     *
+     * @since   6.3.0
+     */
+    private function normalizeHost(string $host): string
+    {
+        $host = strtolower($host);
+
+        return str_starts_with($host, 'www.') ? substr($host, 4) : $host;
     }
 
     // ─── Admin form field customisation ──────────────────────────────────

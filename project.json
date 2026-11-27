@@ -9,6 +9,7 @@
 	"description": "Phoca MD Fields Plugin - provides a custom Markdown field for Joomla articles. Instead of using a WYSIWYG editor like TinyMCE, you write your content in pure Markdown. On saving the article, the plugin automatically converts your Markdown into clean HTML and injects it directly into the standard Joomla Introtext and Fulltext fields.",
 	"projectUrl": "https://www.phoca.cz/phoca-md-fields-plugin",
 	"projectDocumentationUrl": "https://www.phoca.cz/documentation/",
+	"projectDownloadInformation": "https://www.phoca.cz/download/78-phoca-plugins/150-phoca-md-fields-plugin",
 	"projectMainComponent": "",
 	"projectMainComponentInfoUrl": "",
 	"projectDemo" : {

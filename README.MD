@@ -63,7 +63,7 @@ If you need additional information beyond this GitHub repository, further docume
 - [Phoca](https://www.phoca.cz)
 
 ### Version (Joomla! 6.x)
-6.2.0
+6.2.1
 
 ### License
 

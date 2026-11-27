@@ -6,13 +6,13 @@
 		<element>phocamd</element>
 		<folder>fields</folder>
 		<type>plugin</type>
-		<version>6.2.0</version>
-		<infourl title="Phoca MD Fields Plugin 6.2.0">https://www.phoca.cz/</infourl>
+		<version>6.2.1</version>
+		<infourl title="Phoca MD Fields Plugin 6.2.1">https://www.phoca.cz/</infourl>
 		<changelogurl>https://raw.githubusercontent.com/PhocaCz/PhocaMDFieldsPlugin/main/changelog6.xml</changelogurl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/PhocaCz/PhocaMDFieldsPlugin/releases/download/6.2.0/plg_fields_phocamd_v6.2.0.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/PhocaCz/PhocaMDFieldsPlugin/releases/download/6.2.1/plg_fields_phocamd_v6.2.1.zip</downloadurl>
 		</downloads>
-		<sha512>2cd3b5675c3c65df6346f6e531bcc6a79290d043c4486a7695ce15c3f586ba95a6697526595cac0b8f5a6544596fe51cd53aef4d3f2b56428047aeaeb09cbd91</sha512>
+		<sha512>670ff5ad0fa86472756a9eb7d6a9f75e3cb26af8ecd3ccce96595919d8dbfb9ca9beb63a170202b2468c222f67d8151857d6877253cc141eae351f7d17e03493</sha512>
 		<tags>
 			<tag>stable</tag>
 		</tags>

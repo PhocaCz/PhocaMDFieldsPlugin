@@ -3,6 +3,20 @@
 	<changelog>
 		<element>phocamd</element>
 		<type>plugin</type>
+		<version>6.2.1</version>
+		<addition>
+			<item><![CDATA[New plugin parameter "Open External Links in New Tab" (default: No)]]></item>
+		</addition>
+		<note>
+			<item><![CDATA[When enabled, external links generated from Markdown get target="_blank" and rel="noopener noreferrer"]]></item>
+			<item><![CDATA[Internal links, #anchors, mailto: and tel: links are not changed]]></item>
+			<item><![CDATA[Links that already have a target or rel attribute are left as they are]]></item>
+			<item><![CDATA[Applied during Markdown to HTML conversion on article save]]></item>
+		</note>
+	</changelog>
+	<changelog>
+		<element>phocamd</element>
+		<type>plugin</type>
 		<version>6.2.0</version>
 		<addition>
 			<item><![CDATA[Added an option to merge the Table of Contents (TOC) directly with the corresponding headings.]]></item>
